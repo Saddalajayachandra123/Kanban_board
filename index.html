@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>🚀 Kanban Pro</h1>
+                <p class="subtitle">Advanced Task Management</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-theme" id="themeToggle" title="Toggle Theme">🌙</button>
+                <button class="btn-clear" id="clearAllBtn" title="Clear All Tasks">🗑️</button>
+                <button class="btn-add" id="addTaskBtn">+ New Task</button>
+            </div>
+        </header>
+        
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search tasks...">
+            </div>
+            <div class="filters">
+                <select id="priorityFilter">
+                    <option value="all">All Priorities</option>
+                    <option value="urgent">Urgent</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <select id="dateFilter">
+                    <option value="all">All Dates</option>
+                    <option value="today">Due Today</option>
+                    <option value="week">This Week</option>
+                    <option value="overdue">Overdue</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="board">
+            <div class="column" data-status="todo">
+                <div class="column-header">
+                    <h2>📝 To Do</h2>
+                    <span class="counter" id="todo-counter">0</span>
+                </div>
+                <div class="tasks" id="todo-tasks"></div>
+            </div>
+            
+            <div class="column" data-status="progress">
+                <div class="column-header">
+                    <h2>⚡ In Progress</h2>
+                    <span class="counter" id="progress-counter">0</span>
+                </div>
+                <div class="tasks" id="progress-tasks"></div>
+            </div>
+            
+            <div class="column" data-status="testing">
+                <div class="column-header">
+                    <h2>🧪 Testing</h2>
+                    <span class="counter" id="testing-counter">0</span>
+                </div>
+                <div class="tasks" id="testing-tasks"></div>
+            </div>
+            
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <h2>✅ Done</h2>
+                    <span class="counter" id="done-counter">0</span>
+                </div>
+                <div class="tasks" id="done-tasks"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Create New Task</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label>Task Title *</label>
+                    <input type="text" id="taskTitle" placeholder="Enter task title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="taskDescription" placeholder="Add detailed description" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Priority *</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="taskDueDate">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Subtasks</label>
+                    <div class="subtasks-container" id="subtasksContainer"></div>
+                    <button type="button" class="btn-add-subtask" id="addSubtaskBtn">+ Add Subtask</button>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="submit" class="btn-save">💾 Save Task</button>
+                    <button type="button" class="btn-cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="confirmModal">
+        <div class="modal-content confirm-modal">
+            <h2>⚠️ Confirm Action</h2>
+            <p id="confirmMessage">Are you sure?</p>
+            <div class="modal-actions">
+                <button class="btn-confirm" id="confirmYes">Yes, Delete</button>
+                <button class="btn-cancel" id="confirmNo">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
